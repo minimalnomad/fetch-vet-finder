@@ -1,1 +1,14 @@
 @import "tailwindcss";
+@import "../styles/tokens.css";
+
+@theme {
+  --color-primary: #e8789a;
+  --color-primary-hover: #d4607e;
+  --color-primary-light: #fdf2f5;
+  --color-surface: #f5f0fa;
+  --color-surface-elevated: #ffffff;
+  --color-success: #34d399;
+  --color-danger: #f87171;
+  --color-warning: #fbbf24;
+  --font-sans: "Inter", sans-serif;
+}
