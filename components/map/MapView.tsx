@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { Map, useMap } from "@vis.gl/react-google-maps";
+import { Map, useMap, Circle } from "@vis.gl/react-google-maps";
 import { VetClinic } from "@/types/vet";
 import VetMarker from "./VetMarker";
 
@@ -10,6 +10,7 @@ const SYDNEY_CENTER = { lat: -33.8688, lng: 151.2093 };
 interface MapViewProps {
   center?: { lat: number; lng: number };
   zoom?: number;
+  radius?: number;
   vets?: VetClinic[];
   selectedVetId?: string | null;
   onSelectVet?: (vet: VetClinic) => void;
@@ -18,6 +19,7 @@ interface MapViewProps {
 export default function MapView({
   center = SYDNEY_CENTER,
   zoom = 13,
+  radius = 5000,
   vets = [],
   selectedVetId,
   onSelectVet,
@@ -50,6 +52,16 @@ export default function MapView({
       mapId="fetch-vet-finder-map"
       className="w-full h-full"
     >
+      <Circle
+        center={center}
+        radius={radius}
+        fillColor="#E8789A"
+        fillOpacity={0.1}
+        strokeColor="#E8789A"
+        strokeOpacity={0.5}
+        strokeWeight={1}
+      />
+
       {vets.map((vet) => (
         <VetMarker
           key={vet.id}

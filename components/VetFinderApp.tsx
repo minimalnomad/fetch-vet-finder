@@ -87,6 +87,7 @@ export default function VetFinderApp() {
           <MapView
             center={{ lat: searchLat, lng: searchLng }}
             zoom={13}
+            radius={filters.radius}
             vets={vets}
             selectedVetId={selectedVet?.id ?? null}
             onSelectVet={setSelectedVet}
