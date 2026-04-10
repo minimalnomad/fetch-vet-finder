@@ -27,7 +27,15 @@ export default function VetFinderApp() {
           onRetry={refetch}
         />
       }
-      map={<MapView center={{ lat, lng }} zoom={13} />}
+      map={
+        <MapView
+          center={{ lat, lng }}
+          zoom={13}
+          vets={vets}
+          selectedVetId={selectedVet?.id ?? null}
+          onSelectVet={setSelectedVet}
+        />
+      }
     />
   );
 }
