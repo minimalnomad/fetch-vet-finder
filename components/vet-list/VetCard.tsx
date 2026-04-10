@@ -70,6 +70,11 @@ export default function VetCard({ vet, isSelected, onClick }: VetCardProps) {
           </span>
         )}
       </div>
+      {isSelected && (
+        <p className="text-xs text-[var(--color-primary)] mt-2 text-center animate-pulse">
+          Tap again for details →
+        </p>
+      )}
     </button>
   );
 }

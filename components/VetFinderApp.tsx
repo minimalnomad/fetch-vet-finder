@@ -10,6 +10,7 @@ import VetList from "@/components/vet-list/VetList";
 import SplitLayout from "@/components/layout/SplitLayout";
 import SearchBar from "@/components/search/SearchBar";
 import FilterBar from "@/components/search/FilterBar";
+import VetDetailPanel from "@/components/vet-detail/VetDetailPanel";
 
 const DEFAULT_FILTERS: SearchFilters = {
   radius: 5000,
@@ -27,10 +28,22 @@ export default function VetFinderApp() {
   );
   const [filters, setFilters] = useState<SearchFilters>(DEFAULT_FILTERS);
   const [selectedVet, setSelectedVet] = useState<VetClinic | null>(null);
+  const [detailVetId, setDetailVetId] = useState<string | null>(null);
 
   // Use custom center if searched, otherwise geolocation
   const searchLat = center?.lat ?? lat;
   const searchLng = center?.lng ?? lng;
+
+  const handleSelectVet = useCallback(
+    (vet: VetClinic) => {
+      if (selectedVet?.id === vet.id) {
+        setDetailVetId(vet.id);
+      } else {
+        setSelectedVet(vet);
+      }
+    },
+    [selectedVet],
+  );
 
   const {
     vets,
@@ -78,7 +91,7 @@ export default function VetFinderApp() {
               loading={loading}
               error={error}
               selectedVetId={selectedVet?.id ?? null}
-              onSelectVet={setSelectedVet}
+              onSelectVet={handleSelectVet}
               onRetry={refetch}
             />
           </>
@@ -90,9 +103,14 @@ export default function VetFinderApp() {
             radius={filters.radius}
             vets={vets}
             selectedVetId={selectedVet?.id ?? null}
-            onSelectVet={setSelectedVet}
+            onSelectVet={handleSelectVet}
           />
         }
+      />
+
+      <VetDetailPanel
+        vetId={detailVetId}
+        onClose={() => setDetailVetId(null)}
       />
     </APIProvider>
   );
