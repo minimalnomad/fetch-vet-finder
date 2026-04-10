@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import { VetClinic } from "@/types/vet";
 import VetCard from "./VetCard";
 import VetCardSkeleton from "./VetCardSkeleton";
@@ -21,7 +22,18 @@ export default function VetList({
   onSelectVet,
   onRetry,
 }: VetListProps) {
-  // Loading state
+  const listRef = useRef<HTMLDivElement>(null);
+  const cardRefs = useRef<Map<string, HTMLDivElement>>(new Map());
+
+  // Scroll to selected card when marker is clicked
+  useEffect(() => {
+    if (!selectedVetId) return;
+    const card = cardRefs.current.get(selectedVetId);
+    if (card) {
+      card.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+  }, [selectedVetId]);
+
   if (loading) {
     return (
       <div className="flex flex-col gap-3 p-4">
@@ -32,7 +44,6 @@ export default function VetList({
     );
   }
 
-  // Error state
   if (error) {
     return (
       <EmptyState
@@ -49,7 +60,6 @@ export default function VetList({
     );
   }
 
-  // Empty state
   if (vets.length === 0) {
     return (
       <EmptyState
@@ -59,19 +69,24 @@ export default function VetList({
     );
   }
 
-  // Results
   return (
-    <div className="flex flex-col gap-3 p-4 overflow-y-auto">
+    <div ref={listRef} className="flex flex-col gap-3 p-4 overflow-y-auto">
       <p className="text-xs text-[var(--color-text-secondary)] px-1">
         {vets.length} vet{vets.length !== 1 ? "s" : ""} found
       </p>
       {vets.map((vet) => (
-        <VetCard
+        <div
           key={vet.id}
-          vet={vet}
-          isSelected={vet.id === selectedVetId}
-          onClick={() => onSelectVet(vet)}
-        />
+          ref={(el) => {
+            if (el) cardRefs.current.set(vet.id, el);
+          }}
+        >
+          <VetCard
+            vet={vet}
+            isSelected={vet.id === selectedVetId}
+            onClick={() => onSelectVet(vet)}
+          />
+        </div>
       ))}
     </div>
   );

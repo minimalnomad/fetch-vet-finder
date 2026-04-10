@@ -1,6 +1,7 @@
 "use client";
 
-import { Map } from "@vis.gl/react-google-maps";
+import { useEffect } from "react";
+import { Map, useMap } from "@vis.gl/react-google-maps";
 import { VetClinic } from "@/types/vet";
 import VetMarker from "./VetMarker";
 
@@ -21,6 +22,25 @@ export default function MapView({
   selectedVetId,
   onSelectVet,
 }: MapViewProps) {
+  const map = useMap();
+
+  // Pan to selected vet
+  useEffect(() => {
+    if (!map || !selectedVetId) return;
+    const vet = vets.find((v) => v.id === selectedVetId);
+    if (vet) {
+      map.panTo(vet.location);
+      map.setZoom(15);
+    }
+  }, [map, selectedVetId, vets]);
+
+  // Pan to new center when search location changes
+  useEffect(() => {
+    if (!map || !center) return;
+    map.panTo(center);
+    map.setZoom(zoom);
+  }, [map, center.lat, center.lng]);
+
   return (
     <Map
       defaultCenter={center}
