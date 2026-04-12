@@ -63,7 +63,7 @@ export default function SearchBar({ onPlaceSelect }: SearchBarProps) {
         ref={inputRef}
         type="text"
         placeholder="Search location..."
-        className="w-full pl-9 pr-4 py-2.5 text-sm bg-[var(--color-surface-elevated)] border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)] focus:border-transparent placeholder:text-[var(--color-text-secondary)]"
+        className="w-full pl-9 pr-4 py-2.5 text-sm bg-white/90 backdrop-blur-sm border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)] focus:border-transparent placeholder:text-[var(--color-text-secondary)]"
       />
     </div>
   );

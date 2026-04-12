@@ -11,6 +11,7 @@ import SplitLayout from "@/components/layout/SplitLayout";
 import SearchBar from "@/components/search/SearchBar";
 import FilterBar from "@/components/search/FilterBar";
 import VetDetailPanel from "@/components/vet-detail/VetDetailPanel";
+import Header from "./layout/Header";
 
 const DEFAULT_FILTERS: SearchFilters = {
   radius: 5000,
@@ -79,6 +80,7 @@ export default function VetFinderApp() {
 
   return (
     <APIProvider apiKey={apiKey}>
+      <Header onPlaceSelect={handlePlaceSelect} />
       <SplitLayout
         list={
           <>
@@ -98,10 +100,6 @@ export default function VetFinderApp() {
         }
         map={
           <div className="relative w-full h-full">
-            {/* Mobile: floating search bar */}
-            <div className="md:hidden absolute top-3 left-3 right-3 z-20">
-              <SearchBar onPlaceSelect={handlePlaceSelect} />
-            </div>
             <MapView
               center={{ lat: searchLat, lng: searchLng }}
               zoom={13}
