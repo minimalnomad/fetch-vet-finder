@@ -18,6 +18,7 @@ An interactive vet finder app that helps pet owners discover nearby veterinary c
 - **Detail panel** — Slide-in panel with photos, hours, reviews, phone, and directions
 - **Mobile responsive** — Bottom sheet drawer on mobile, split layout on desktop
 - **Design system** — Token-based design system matching Fetch brand
+- **Tested** — Unit tests with Vitest + React Testing Library
 
 ## Tech Stack
 
@@ -28,7 +29,8 @@ An interactive vet finder app that helps pet owners discover nearby veterinary c
 | Maps       | @vis.gl/react-google-maps + Google Places API               |
 | State      | React hooks (useState, useCallback, useEffect)              |
 | API        | Next.js API routes (server-side proxy for API key security) |
-| Deployment | Vercel                                                      |
+| Deployment | Netlify                                                      |
+| Testing | Vitest + React Testing Library |
 
 ## Architecture Decisions
 
