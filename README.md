@@ -1,36 +1,77 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🐾 Fetch Vet Finder
+
+Find trusted vets near you — built as a portfolio piece and bonus submission for [Fetch Pet Insurance](https://fetchpet.com.au) Front-end Engineer role.
+
+**[Live Demo →](https://여기에_vercel_url)**
+
+## Screenshot
+
+![Fetch Vet Finder Screenshot](./screenshot.png)
+
+## Features
+
+- **Vet search** — Find nearby veterinary clinics using Google Places API
+- **Interactive map** — Google Maps with custom markers and search radius overlay
+- **Location search** — Google Places Autocomplete (Australia)
+- **Smart filters** — Filter by distance, rating, open now
+- **Map ↔ list sync** — Click a card to pan the map, click a marker to scroll the list
+- **Detail panel** — Slide-in panel with photos, hours, reviews, phone, and directions
+- **Mobile responsive** — Bottom sheet drawer on mobile, split layout on desktop
+- **Design system** — Token-based design system matching Fetch brand
+
+## Tech Stack
+
+| Layer      | Choice                                                      |
+| ---------- | ----------------------------------------------------------- |
+| Framework  | Next.js 16 + React 19 + TypeScript                          |
+| Styling    | Tailwind CSS v4 + CSS custom properties (design tokens)     |
+| Maps       | @vis.gl/react-google-maps + Google Places API               |
+| State      | React hooks (useState, useCallback, useEffect)              |
+| API        | Next.js API routes (server-side proxy for API key security) |
+| Deployment | Vercel                                                      |
+
+## Architecture Decisions
+
+- **Server-side API proxy** — Google API key is hidden in Next.js API routes, never exposed to the client
+- **Token-based design system** — CSS custom properties for colors, spacing, radius, and shadows for consistent, scalable styling
+- **Component-driven** — Reusable UI primitives (Button, Badge, Skeleton, EmptyState) separated from feature components
+- **Optimistic UX** — Skeleton loading states, smooth animations, and empty states for every data-fetching scenario
+- **Accessibility** — ARIA labels on markers, keyboard-navigable cards, semantic HTML
+
+## AI Usage
+
+This project was built with AI assistance as a core part of the workflow:
+
+- **Claude** — PRD drafting, component architecture planning, code review, debugging
+- **Cursor** — Code autocompletion, refactoring, inline suggestions
+
+AI accelerated the scaffolding and boilerplate, while design decisions, UX flows, and architectural choices were made by me. The goal was to demonstrate how AI tools can be used effectively without compromising code quality or understanding.
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+# Clone
+git clone https://github.com/minimalnomad/fetch-vet-finder.git
+cd fetch-vet-finder
+
+# Install
+npm install
+
+# Environment variables
+cp .env.example .env.local
+# Add your Google Maps API key
+
+# Run
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Environment Variables
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Variable                          | Description                                  |
+| --------------------------------- | -------------------------------------------- |
+| `NEXT_PUBLIC_GOOGLE_MAPS_API_KEY` | Google Maps JavaScript API key (client-side) |
+| `GOOGLE_MAPS_API_KEY`             | Google Maps Places API key (server-side)     |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## License
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+MIT
