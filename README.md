@@ -1,12 +1,12 @@
 # 🐾 Fetch Vet Finder
 
-Find trusted vets near you — built as a portfolio piece and bonus submission for [Fetch Pet Insurance](https://fetchpet.com.au) Front-end Engineer role.
+An interactive vet finder app that helps pet owners discover nearby veterinary clinics with real-time search, smart filters, and an intuitive map interface. Built with Next.js, React, TypeScript, and Google Maps API.
 
-**[Live Demo →](https://여기에_vercel_url)**
+**[Live Demo →](https://fetchvetfinder.netlify.app/)**
 
 ## Screenshot
 
-![Fetch Vet Finder Screenshot](./screenshot.png)
+<img width="1614" height="1362" alt="image" src="https://github.com/user-attachments/assets/474c7f59-5115-4587-bbb4-5d1c2d0b736f" />
 
 ## Features
 
