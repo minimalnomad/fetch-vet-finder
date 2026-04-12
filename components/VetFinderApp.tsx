@@ -97,14 +97,20 @@ export default function VetFinderApp() {
           </>
         }
         map={
-          <MapView
-            center={{ lat: searchLat, lng: searchLng }}
-            zoom={13}
-            radius={filters.radius}
-            vets={vets}
-            selectedVetId={selectedVet?.id ?? null}
-            onSelectVet={handleSelectVet}
-          />
+          <div className="relative w-full h-full">
+            {/* Mobile: floating search bar */}
+            <div className="md:hidden absolute top-3 left-3 right-3 z-20">
+              <SearchBar onPlaceSelect={handlePlaceSelect} />
+            </div>
+            <MapView
+              center={{ lat: searchLat, lng: searchLng }}
+              zoom={13}
+              radius={filters.radius}
+              vets={vets}
+              selectedVetId={selectedVet?.id ?? null}
+              onSelectVet={handleSelectVet}
+            />
+          </div>
         }
       />
 
